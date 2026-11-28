@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { calculateLedger } from '../score';
-import { EmptyState, SectionTitle, createId, formatMoney, todayISO } from './shared';
+import { EmptyState, PurposeNote, SectionTitle, createId, formatMoney, todayISO } from './shared';
 import type { ViewProps } from './shared';
 
 export function LedgerView({ workspace, active, updateWorkspace, navigate, notify }: ViewProps) {
@@ -44,6 +44,12 @@ export function LedgerView({ workspace, active, updateWorkspace, navigate, notif
   return (
     <div className="view-stack ledger-view">
       <SectionTitle eyebrow={`${active.title} / 实际台账`} title="只记发生的钱，不画未来的饼" description="金额单位为人民币元，来源是你录入的实际收支。现金结余 = 实收 − 实支，不自动计入劳动价值，因此不等于利润。" />
+
+      <PurposeNote
+        purpose="回答“赚到钱没有”，而不是“看起来有没有前景”。只登记已经发生的收支。"
+        output="实际收入、实际支出、现金结余，以及单独记录的交付小时。"
+        caveat="现金结余＝实收−实支，未计入你的劳动价值，因此不等于利润，也不能用来推断时薪或 ROI。"
+      />
 
       <section className="ledger-ledger">
         <div className="ledger-main-number"><span>现金结余</span><strong>{formatMoney(totals.balance)}</strong><small>算法：当前机会全部实际收入 − 全部实际支出</small></div>

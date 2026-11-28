@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import type { ExperimentStatus } from '../model';
-import { EmptyState, SectionTitle, createId, todayISO } from './shared';
+import { EmptyState, PurposeNote, SectionTitle, createId, todayISO } from './shared';
 import type { ViewProps } from './shared';
 
 const interviewInitial = {
@@ -67,6 +67,12 @@ export function ValidationView({ workspace, active, updateWorkspace, navigate, n
   return (
     <div className="view-stack validation-view">
       <SectionTitle eyebrow={`${active.title} / 验证记录`} title="把“我觉得”改成可回查的证据" description="访谈证明有人怎么说，实验证明这次怎么做，实收证明是否真的付钱。三者不能互相替代。" />
+
+      <PurposeNote
+        purpose="证明问题真实存在，并且你能把结果交付出去。访谈问最近一次发生的事，实验先人工交付。"
+        output="可回查的访谈原话、共同问题确认人数、单变量实验结果证据和阶段决策日志。"
+        caveat="访谈证明客户怎么说，实验证明你能怎么做，实收证明是否真的付钱，三者不能互相替代。"
+      />
 
       <section className="validation-progress paper-section">
         <div><span>访谈记录</span><strong>{interviews.length} / {active.validationPlan.interviewTarget}</strong></div>

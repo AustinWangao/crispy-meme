@@ -4,6 +4,7 @@ import { createInitialWorkspace } from './data';
 import type { Opportunity, Workspace } from './model';
 import { loadWorkspace, parseWorkspace, saveWorkspace, serializeWorkspace } from './store';
 import { DashboardView } from './views/DashboardView';
+import { GuideView } from './views/GuideView';
 import { LearnView } from './views/LearnView';
 import { OpportunitiesView } from './views/OpportunitiesView';
 import { ValidationView } from './views/ValidationView';
@@ -21,6 +22,7 @@ const navigation: { id: ViewKey; label: string; index: string }[] = [
   { id: 'ledger', label: '实际收支', index: '04' },
   { id: 'review', label: '周报复盘', index: '05' },
   { id: 'learn', label: 'AGI 认知地图', index: '06' },
+  { id: 'guide', label: '使用说明', index: '07' },
 ];
 
 function readInitialWorkspace(): { workspace: Workspace; error: string } {
@@ -181,6 +183,7 @@ export default function App() {
           {view === 'ledger' ? <LedgerView {...viewProps} /> : null}
           {view === 'review' ? <ReviewView {...viewProps} /> : null}
           {view === 'learn' ? <LearnView {...viewProps} /> : null}
+          {view === 'guide' ? <GuideView {...viewProps} /> : null}
         </main>
       </div>
 
@@ -195,6 +198,7 @@ export default function App() {
             <li><span>03</span><div><strong>用实收和复盘决定去留</strong><p>每周检查指标、频率与回退阈值，数据可随时导出。</p></div></li>
           </ol>
           <div className="modal-actions"><button className="button quiet" onClick={() => { closeOnboarding(); setView('learn'); }}>先看认知地图</button><button className="button primary" onClick={() => { closeOnboarding(); setView('opportunities'); }}>开始真实建档</button></div>
+          <p className="onboarding-link"><button type="button" className="text-link" onClick={() => { closeOnboarding(); setView('guide'); }}>先读完整使用说明 →</button></p>
         </div>
       </Modal>
     </>

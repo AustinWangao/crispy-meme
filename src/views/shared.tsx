@@ -2,7 +2,7 @@ import { useEffect, useId, useRef } from 'react';
 import type { Dispatch, ReactNode, SetStateAction } from 'react';
 import type { Opportunity, Workspace } from '../model';
 
-export type ViewKey = 'dashboard' | 'learn' | 'opportunities' | 'validation' | 'ledger' | 'review';
+export type ViewKey = 'dashboard' | 'learn' | 'opportunities' | 'validation' | 'ledger' | 'review' | 'guide';
 
 export interface ViewProps {
   workspace: Workspace;
@@ -85,6 +85,22 @@ export function SectionTitle({ eyebrow, title, description, action }: { eyebrow?
       </div>
       {action}
     </div>
+  );
+}
+
+export function PurposeNote({ purpose, output, caveat }: { purpose: string; output: string; caveat?: string }) {
+  return (
+    <aside className="purpose-note">
+      <div className="purpose-main">
+        <p className="eyebrow">本板块作用</p>
+        <p className="purpose-text">{purpose}</p>
+      </div>
+      <div className="purpose-output">
+        <p className="eyebrow">产出结果</p>
+        <p>{output}</p>
+        {caveat ? <small>{caveat}</small> : null}
+      </div>
+    </aside>
   );
 }
 

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { stopOpportunity } from '../score';
 import type { Review } from '../model';
-import { EmptyState, SectionTitle, createId, todayISO } from './shared';
+import { EmptyState, PurposeNote, SectionTitle, createId, todayISO } from './shared';
 import type { ViewProps } from './shared';
 
 const initialDraft = {
@@ -50,6 +50,12 @@ export function ReviewView({ workspace, active, updateWorkspace, updateOpportuni
   return (
     <div className="view-stack review-view">
       <SectionTitle eyebrow={`${active.title} / 周报复盘`} title="结论可以变，证据不能消失" description="默认每周复盘一次。一次付费可能是偶然，一次失败也可能来自触达或交付；没有对照时只写疑似。" />
+
+      <PurposeNote
+        purpose="把证据变成继续、调整或停止的决定，并锁定下次检查的口径。"
+        output="决定记录、监控指标与来源、观察频率，以及回退判定值。"
+        caveat="没有单变量对照时只写疑似；一次付费可能只是偶然，不足以支持扩大投入。"
+      />
 
       <div className="review-layout">
         <section className="paper-section">

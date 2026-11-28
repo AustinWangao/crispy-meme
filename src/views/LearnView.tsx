@@ -1,5 +1,5 @@
 import { learningConcepts, pathwayNotes, researchSources } from '../data';
-import { SectionTitle } from './shared';
+import { PurposeNote, SectionTitle } from './shared';
 import type { ViewProps } from './shared';
 
 export function LearnView({ navigate }: ViewProps) {
@@ -10,6 +10,12 @@ export function LearnView({ navigate }: ViewProps) {
         <h1>AGI 是远方议题，<br />客户问题是今天的事。</h1>
         <p>研发、开发和应用不是同一条赛道。对个人而言，使用现有能力解决具体问题，不等于参与基础模型竞赛。</p>
       </section>
+
+      <PurposeNote
+        purpose="选对参与方式：研发、开发还是应用，避免把“参与 AGI”理解成训练大模型或购买算力。"
+        output="适合当前资源约束的参与路径，以及“现在做什么、暂时不做什么”的边界清单。"
+        caveat="认知地图只能减少方向误判，不能证明客户愿意付钱；需求仍需用访谈和实收验证。"
+      />
 
       <section className="paper-section">
         <SectionTitle eyebrow="01 / 概念边界" title="五个词，五种工作" description="点击展开。定义来自对应原始资料；个人行动建议属于本工作台推断，不代表来源机构背书。" />

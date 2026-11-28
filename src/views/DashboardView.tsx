@@ -3,7 +3,7 @@ import type { FormEvent } from 'react';
 import { STAGE_DEFINITIONS } from '../data';
 import { advanceStage, calculateLedger, getGateStatus, rollbackStage, stopOpportunity } from '../score';
 import type { Task } from '../model';
-import { EmptyState, Modal, SectionTitle, StageRail, createId, formatMoney, todayISO } from './shared';
+import { EmptyState, Modal, PurposeNote, SectionTitle, StageRail, createId, formatMoney, todayISO } from './shared';
 import type { ViewProps } from './shared';
 
 type TransitionMode = 'advance' | 'rollback' | 'stop';
@@ -80,6 +80,12 @@ export function DashboardView(props: ViewProps) {
         </div>
         <button className="button quiet" onClick={() => navigate('opportunities')}>评估与设置</button>
       </section>
+
+      <PurposeNote
+        purpose="决定今天到底做什么，避免一直研究、一直准备。一次只聚焦一个当前机会。"
+        output="今天的下一动作、距离下一阶段的证据缺口、实际现金与交付小时。"
+        caveat="本页不直接产生收入，它只让今天更接近真实证据和第一笔实收。"
+      />
 
       <StageRail current={active.stage} />
 

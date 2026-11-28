@@ -3,7 +3,7 @@ import type { FormEvent } from 'react';
 import { createBlankOpportunity, SCORE_DEFINITIONS, STAGE_DEFINITIONS } from '../data';
 import { calculateScore } from '../score';
 import type { Evidence, EvidenceKind, OpportunityStatus } from '../model';
-import { EmptyState, Modal, SectionTitle, createId, todayISO } from './shared';
+import { EmptyState, Modal, PurposeNote, SectionTitle, createId, todayISO } from './shared';
 import type { ViewProps } from './shared';
 
 const emptyDraft = {
@@ -67,6 +67,12 @@ export function OpportunitiesView({ workspace, active, updateWorkspace, updateOp
         title="先比较可验证性，再比较想象力"
         description="完整评分只用于辅助排序，不是成功概率或收益预测。缺一项就不出分。"
         action={<button className="button primary" onClick={() => setNewOpen(true)}>新建机会</button>}
+      />
+
+      <PurposeNote
+        purpose="从一堆 AGI 想法里，选出真正值得验证的一个：先看能不能接触到客户，再谈想象力。"
+        output="一张可验证的机会假设卡、验证优先级，以及哪些判断已有证据、哪些仍属想象。"
+        caveat="评分只用于排序，不代表成功概率；缺任一项输入就不出分。"
       />
 
       <div className="filter-bar" role="group" aria-label="筛选机会状态">

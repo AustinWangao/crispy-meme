@@ -521,3 +521,48 @@ td { padding: 15px 12px; border-bottom: 1px solid var(--line); vertical-align: m
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* 本板块作用条 */
+.purpose-note { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px 28px; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--paper-light); padding: 18px 22px; }
+.purpose-note .eyebrow { margin-bottom: 6px; }
+.purpose-text { margin: 0; font-size: 13px; line-height: 1.75; color: var(--ink-soft); }
+.purpose-output { border-left: 1px solid var(--line); padding-left: 22px; }
+.purpose-output p:not(.eyebrow) { margin: 0; font-size: 13px; line-height: 1.75; }
+.purpose-output small { display: block; margin-top: 8px; font-size: 11px; line-height: 1.7; color: var(--muted); }
+
+/* 使用说明页 */
+.guide-result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.guide-result-card { border: 1px solid var(--line); background: var(--paper); padding: 20px; }
+.guide-result-card h3 { margin-bottom: 8px; }
+.guide-result-card p { margin: 0; font-size: 13px; line-height: 1.75; color: var(--muted); }
+.guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.guide-card { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--paper); padding: 20px; }
+.guide-card-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+.guide-card-head span { font-family: Georgia, serif; font-size: 12px; color: var(--accent); }
+.guide-card-head h3 { margin: 0; }
+.guide-card dl > div { margin-bottom: 12px; }
+.guide-card dd { margin: 0; font-size: 13px; line-height: 1.75; color: var(--ink-soft); }
+.guide-value { margin: auto 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.7; color: var(--muted); }
+.guide-value strong { color: var(--accent-dark); }
+.guide-steps { list-style: none; padding: 0; margin: 0; }
+.guide-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.guide-steps li:last-child { border-bottom: 0; }
+.guide-steps .num { font-family: Georgia, serif; font-size: 13px; color: var(--accent); }
+.guide-steps strong { display: block; margin-bottom: 4px; font-size: 14px; }
+.guide-steps p { margin: 0; font-size: 13px; line-height: 1.75; color: var(--muted); }
+.guide-boundary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.guide-boundary-card { border: 1px solid var(--line); padding: 20px; }
+.guide-boundary-card h3 { margin-bottom: 8px; font-size: 15px; }
+.guide-boundary-card p { margin: 0; font-size: 13px; line-height: 1.75; color: var(--muted); }
+.guide-actions { margin-top: 20px; }
+.onboarding-link { margin: 14px 0 0; text-align: center; }
+.onboarding-link .text-link { font-size: 12px; }
+
+@media (max-width: 1180px) {
+  .purpose-note { grid-template-columns: 1fr; }
+  .purpose-output { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 14px; }
+}
+
+@media (max-width: 900px) {
+  .guide-result-grid, .guide-grid, .guide-boundary { grid-template-columns: 1fr; }
+}
