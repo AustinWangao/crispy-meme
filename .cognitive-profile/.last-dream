@@ -1,0 +1,19 @@
+run_at: 2026-11-29T23:50:00+08:00
+run_type: scheduled-cloud-consolidation
+result: PARTIAL
+reason: memory_content_unrecoverable_channel_unconfigured
+memory_dir_exists: true (本地已重建证据目录; profile.md 仍缺失)
+remote_configured: false (CFG_REPO_URL unset; 记忆仓库 URL 无 .gitmodules 记录)
+sync_script_exists: false
+topic_layer_changes: 1 (新增 logs/2026-11-29-cloud-channel-audit.md)
+core_candidates: 0
+core_actual_changes: 0 (2026-11 非季度审阅月; 审阅月为 1/4/7/10 第一个周日)
+conflicts_content: 0
+blockers: 4 (URL 未记录 / a541137 不可达 / sync.sh 缺失 / 桌面端不可达)
+profile_sha256: null
+sync_exit_code: 2 (语义: 未初始化; 原始 bash=127 因 sync/sync.sh 不存在)
+sync_pushed: false (记忆仓库未推送, 无远端可推)
+workspace_repo_pushed: true (origin=crispy-meme, branch=trae/agent-zCx50h)
+outbox_path: /workspace/.cognitive-profile/sync/OUTBOX-2026-11-29.md
+outbox_count_after_cleanup: 2 (<=10, 未触发清理)
+note: 发现 hG81V7 子模块 gitlink(a541137) 证明记忆曾以子模块存在, 但 URL 未持久化/对象不可达, 穷尽恢复后判定内容不可恢复; 未伪造 profile.md, 未宣称双端同步. 透明修正并补充前序 nEwtu4 结论(证据更完整, 结论不变). 另修复全局 .gitignore 误忽略 logs/ 导致的首推静默漏提交(已补推).
