@@ -1,0 +1,15 @@
+run_at: 2026-11-29T20:0x+08:00
+run_type: scheduled-cloud-consolidation
+result: ABORTED
+reason: memory_dir_missing_and_no_remote
+memory_dir_exists: false
+remote_configured: false
+sync_script_exists: false
+topic_layer_changes: 0
+core_candidates: 0
+core_actual_changes: 0
+conflicts: 0
+profile_sha256: null
+sync_exit_code: null
+sync_pushed: false
+note: 未重建画像；仅创建丢失报警与失败记录。
