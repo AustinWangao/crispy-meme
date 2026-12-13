@@ -1,0 +1,17 @@
+# .last-dream — 最近一次记忆整理标记
+run_at: 2026-12-13T20:04+08:00
+role: cloud
+status: FAILED
+reason: memory_dir_missing
+detail: /workspace/.cognitive-profile/ 不存在；CFG_REPO_URL 未设置；origin(crispy-meme) 为代码仓库，非记忆源；全盘无 profile.md / .last-dream / sync.sh
+profile_sha256: N/A (profile.md 不存在)
+topic_layer_changes: 1
+core_layer_changes: 0
+core_candidates: 0
+conflicts: 3
+sync_exit_code: 127 (mapped: 2 uninitialized)
+push: not_executed
+pull: not_executed
+desktop_sync: unknown
+outbox: sync/outbox-2026-12-13.md
+next_gate: 需用户提供真实记忆远端地址（CFG_REPO_URL）后才可重跑；在此之前禁止 push
