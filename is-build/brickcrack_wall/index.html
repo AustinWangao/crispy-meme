@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<title>砖缝</title>
+<style>
+  :root{
+    --ink:#0a0a0b;
+    --ink2:#14110e;
+    --dim:#6a645c;
+    --paper:#efe6d2;
+    --brick:#8c4a32;
+    --grass:#8fbc6a;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;margin:0;}
+  body{
+    background:radial-gradient(120% 80% at 50% 0%, #1b1712 0%, var(--ink2) 45%, var(--ink) 100%);
+    color:var(--dim);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  #app{
+    position:fixed;inset:0;
+    display:flex;flex-direction:column;
+    padding:calc(env(safe-area-inset-top) + 18px) 22px calc(env(safe-area-inset-bottom) + 16px);
+  }
+  /* 顶部 */
+  header{flex:0 0 auto;text-align:center;}
+  h1{
+    margin:0;font-size:26px;font-weight:600;letter-spacing:.42em;
+    text-indent:.42em;color:var(--paper);opacity:.94;
+  }
+  .sub{
+    margin:10px 0 0;font-size:12px;letter-spacing:.16em;color:var(--dim);
+  }
+  /* 歌词区 */
+  #lyrics{
+    flex:1 1 auto;overflow-y:auto;overflow-x:hidden;
+    margin:20px -6px 0;padding:6px 6px 40px;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  #lyrics::-webkit-scrollbar{width:0;height:0;}
+  .sec{
+    margin:22px 0 6px;font-size:11px;letter-spacing:.34em;
+    color:#4c463f;
+  }
+  .line{
+    position:relative;display:block;width:100%;
+    background:none;border:0;outline:none;
+    text-align:left;font:inherit;
+    padding:11px 0 11px 18px;margin:0;
+    font-size:16.5px;line-height:1.75;
+    color:#5f594f;
+    cursor:pointer;
+    transition:color .32s ease, transform .32s ease;
+    touch-action:manipulation;
+  }
+  .line::before{
+    content:"";position:absolute;left:0;top:50%;
+    width:2px;height:0;border-radius:2px;
+    background:linear-gradient(180deg,var(--grass),rgba(143,188,106,0));
+    transform:translateY(-50%);
+    transition:height .38s cubic-bezier(.2,.8,.2,1);
+  }
+  .line.pressed{transform:translateX(2px);}
+  .line.marked{color:var(--paper);}
+  .line.marked::before{height:74%;}
+  /* 底部状态 */
+  footer{flex:0 0 auto;padding-top:12px;text-align:center;}
+  #count{font-size:13px;letter-spacing:.14em;color:var(--dim);}
+  #count b{color:var(--grass);font-weight:600;}
+  #cardBtn{
+    margin-top:12px;
+    display:none;
+    width:100%;padding:14px 0;
+    background:none;border:1px solid rgba(143,188,106,.38);
+    border-radius:2px;color:var(--grass);
+    font:inherit;font-size:14px;letter-spacing:.24em;text-indent:.24em;
+    cursor:pointer;transition:background .3s,border-color .3s;
+  }
+  #cardBtn.on{display:block;}
+  #cardBtn:active{background:rgba(143,188,106,.08);border-color:rgba(143,188,106,.7);}
+  #hint{
+    position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 84px);
+    text-align:center;font-size:12.5px;color:#8a8279;
+    opacity:0;pointer-events:none;transition:opacity .4s;
+    letter-spacing:.1em;
+  }
+  #hint.on{opacity:1;}
+  /* 弹层 */
+  .screen{
+    position:fixed;inset:0;z-index:20;
+    display:flex;align-items:center;justify-content:center;
+    padding:26px;
+    background:rgba(6,6,7,.82);
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .34s ease,visibility .34s;
+  }
+  .screen.active{opacity:1;visibility:visible;pointer-events:auto;}
+  .modal-card{
+    width:100%;max-width:340px;
+    border:1px solid rgba(239,230,210,.14);
+    background:linear-gradient(180deg,#17130f,#0d0c0b);
+    padding:30px 24px 24px;text-align:center;
+    transform:translateY(10px);
+    transition:transform .34s cubic-bezier(.2,.8,.2,1);
+  }
+  .screen.active .modal-card{transform:translateY(0);}
+  .modal-kicker{
+    font-size:10.5px;letter-spacing:.4em;text-indent:.4em;color:#5d564d;margin:0 0 18px;
+  }
+  .modal-title{
+    margin:0 0 16px;font-size:19px;font-weight:500;
+    letter-spacing:.2em;text-indent:.2em;color:var(--paper);
+  }
+  .modal-message{
+    margin:0;font-size:15.5px;line-height:2;color:#b8ae9c;
+    letter-spacing:.04em;
+  }
+  .modal-meta{
+    margin:20px 0 0;font-size:11.5px;letter-spacing:.18em;color:#6a645c;
+  }
+  .modal-actions{margin-top:26px;display:flex;gap:10px;}
+  .modal-actions button{
+    flex:1;padding:13px 0;font:inherit;font-size:13.5px;
+    letter-spacing:.2em;text-indent:.2em;cursor:pointer;
+    background:none;border:1px solid rgba(239,230,210,.18);
+    color:#a49a89;transition:border-color .25s,color .25s;
+  }
+  .modal-actions button:active{border-color:rgba(239,230,210,.5);color:var(--paper);}
+  .modal-actions button.primary{border-color:rgba(143,188,106,.45);color:var(--grass);}
+  #start{
+    position:fixed;inset:0;z-index:30;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:32px;text-align:center;
+    background:radial-gradient(120% 80% at 50% 30%, #1b1712 0%, var(--ink) 70%);
+    transition:opacity .6s ease;
+  }
+  #start.gone{opacity:0;pointer-events:none;}
+  #start h2{
+    margin:0;font-size:34px;font-weight:600;letter-spacing:.5em;text-indent:.5em;color:var(--paper);
+  }
+  #start p{
+    margin:20px 0 0;font-size:13px;line-height:2.1;color:#7b7369;letter-spacing:.1em;
+  }
+  #startBtn{
+    margin-top:46px;padding:15px 46px;
+    background:none;border:1px solid rgba(239,230,210,.26);
+    color:#c9bfae;font:inherit;font-size:14px;
+    letter-spacing:.3em;text-indent:.3em;cursor:pointer;
+    transition:border-color .3s,color .3s;
+  }
+  #startBtn:active{border-color:rgba(239,230,210,.7);color:var(--paper);}
+  #sound{
+    position:fixed;right:18px;top:calc(env(safe-area-inset-top) + 14px);
+    z-index:15;width:38px;height:38px;
+    display:none;align-items:center;justify-content:center;
+    background:none;border:1px solid rgba(239,230,210,.14);
+    color:#6a645c;font-size:12px;cursor:pointer;
+  }
+  #sound.on{display:flex;}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <header>
+    <h1>砖缝</h1>
+    <p class="sub">一首还没有人会唱的歌</p>
+  </header>
+
+  <div id="lyrics" aria-label="歌词"></div>
+
+  <footer>
+    <p id="count">已留下 <b>0</b> 道痕</p>
+    <button id="cardBtn" type="button">看看我留下了什么</button>
+  </footer>
+</div>
+
+<button id="sound" type="button">静音</button>
+
+<div id="hint" aria-hidden="true"></div>
+
+<div id="screen-card" class="screen" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="card-title">
+    <p class="modal-kicker">你留下的痕迹</p>
+    <h2 id="card-title" class="modal-title">砖缝里的绿</h2>
+    <p class="modal-message" id="card-text"></p>
+    <p class="modal-meta" id="card-meta"></p>
+    <div class="modal-actions">
+      <button type="button" data-action="close">收起</button>
+      <button type="button" class="primary" data-action="again">再来一次</button>
+    </div>
+  </div>
+</div>
+
+<div id="start">
+  <h2>砖缝</h2>
+  <p>这里有一首歌，还没有人会唱。<br>先听听它的骨头。</p>
+  <button id="startBtn" type="button">走进去</button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORE_KEY = 'brickcrack_marks_v1';
+
+  var SCRIPT = [
+    { sec: '主歌', text: '闹钟响了六遍 我才掀开被单' },
+    { sec: '', text: '楼道的声控灯 闪得像在为难' },
+    { sec: '', text: '电梯里七个人 谁也不看谁的脸' },
+    { sec: '', text: '各自把一口气 藏进衣领里面' },
+    { sec: '预副歌', text: '他们说我该稳定 该把棱角磨圆' },
+    { sec: '', text: '说三十岁的人 不该再谈远方' },
+    { sec: '', text: '可我心里那块 没烧完的炭' },
+    { sec: '', text: '一到夜里 就自己发烫' },
+    { sec: '副歌', text: '我不肯低头 骨头硌着地面' },
+    { sec: '', text: '砖缝里那点绿 是我没交出去的春天' },
+    { sec: '', text: '你们要的体面 我买不起 也不换' },
+    { sec: '', text: '等风一过 我把根 往更深处钻' },
+    { sec: '主歌', text: '工位上的绿萝 比我先学会弯腰' },
+    { sec: '', text: '会议室的灯 亮得没有拂晓' },
+    { sec: '', text: '工资条上的数字 一年比一年少' },
+    { sec: '', text: '辞职信写了七遍 又揉成团扔掉' },
+    { sec: '桥段', text: '我妈打电话来 问我最近好不好' },
+    { sec: '', text: '我说挺好的 就是有点睡不着' },
+    { sec: '', text: '她说儿啊 累了就回来吧' },
+    { sec: '', text: '我说妈 再等等 我还没到' },
+    { sec: '尾', text: '还没到' },
+    { sec: '', text: '我还没到' }
+  ];
+
+  var CORE = '砖缝里那点绿 是我没交出去的春天';
+
+  var marks = [];
+  var hintTimer = null;
+  var audioEl = null;
+  var soundBtn = document.getElementById('sound');
+  var lyricsBox = document.getElementById('lyrics');
+  var countEl = document.getElementById('count');
+  var cardBtn = document.getElementById('cardBtn');
+  var hintEl = document.getElementById('hint');
+  var startEl = document.getElementById('start');
+
+  function loadMarks() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (n) {
+        return typeof n === 'number' && n >= 0 && n < SCRIPT.length;
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveMarks() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(marks));
+    } catch (e) {
+      /* 存储不可用时忽略，不影响本次体验 */
+    }
+  }
+
+  function isMarked(i) {
+    return marks.indexOf(i) !== -1;
+  }
+
+  function toast(text) {
+    hintEl.textContent = text;
+    hintEl.classList.add('on');
+    if (hintTimer) clearTimeout(hintTimer);
+    hintTimer = setTimeout(function () {
+      hintEl.classList.remove('on');
+    }, 1500);
+  }
+
+  function updateFooter() {
+    var b = countEl.querySelector('b');
+    if (b) b.textContent = String(marks.length);
+    if (marks.length >= 3) {
+      cardBtn.classList.add('on');
+    } else {
+      cardBtn.classList.remove('on');
+    }
+  }
+
+  function toggleMark(i, node) {
+    var pos = marks.indexOf(i);
+    if (pos === -1) {
+      marks.push(i);
+      node.classList.add('marked');
+      toast('这一句，留住了');
+    } else {
+      marks.splice(pos, 1);
+      node.classList.remove('marked');
+      toast('松开了');
+    }
+    saveMarks();
+    updateFooter();
+  }
+
+  function buildLyrics() {
+    var frag = document.createDocumentFragment();
+    SCRIPT.forEach(function (item, i) {
+      if (item.sec) {
+        var sec = document.createElement('p');
+        sec.className = 'sec';
+        sec.textContent = item.sec;
+        frag.appendChild(sec);
+      }
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'line' + (isMarked(i) ? ' marked' : '');
+      btn.textContent = item.text;
+      btn.setAttribute('data-index', String(i));
+      btn.addEventListener('click', function () {
+        toggleMark(i, btn);
+      });
+      btn.addEventListener('pointerdown', function () {
+        btn.classList.add('pressed');
+      });
+      btn.addEventListener('pointerup', function () {
+        btn.classList.remove('pressed');
+      });
+      btn.addEventListener('pointercancel', function () {
+        btn.classList.remove('pressed');
+      });
+      frag.appendChild(btn);
+    });
+    lyricsBox.appendChild(frag);
+  }
+
+  function openCard() {
+    var textEl = document.getElementById('card-text');
+    var metaEl = document.getElementById('card-meta');
+    textEl.textContent = CORE;
+    metaEl.textContent = '你留下了 ' + marks.length + ' 道痕';
+    showScreen('screen-card');
+  }
+
+  function hideAllScreens() {
+    var nodes = document.querySelectorAll('.screen');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].classList.remove('active');
+      nodes[i].setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function showScreen(id) {
+    hideAllScreens();
+    var target = document.getElementById(id);
+    if (!target) return;
+    target.classList.add('active');
+    target.setAttribute('aria-hidden', 'false');
+  }
+
+  function resetAll() {
+    marks = [];
+    saveMarks();
+    var nodes = lyricsBox.querySelectorAll('.line');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].classList.remove('marked');
+    }
+    updateFooter();
+    hideAllScreens();
+    lyricsBox.scrollTop = 0;
+  }
+
+  function setupAudio() {
+    audioEl = document.createElement('audio');
+    audioEl.setAttribute('src', 'audio/bgm.mp3');
+    audioEl.setAttribute('loop', 'loop');
+    audioEl.setAttribute('preload', 'auto');
+    audioEl.volume = 0.55;
+    document.body.appendChild(audioEl);
+  }
+
+  function tryPlay() {
+    if (!audioEl) return;
+    var p = audioEl.play();
+    if (p && typeof p.then === 'function') {
+      p.then(function () {
+        soundBtn.classList.add('on');
+        soundBtn.textContent = '静音';
+      })['catch'](function () {
+        soundBtn.classList.add('on');
+        soundBtn.textContent = '播放';
+      });
+    } else {
+      soundBtn.classList.add('on');
+    }
+  }
+
+  function bind() {
+    var startBtn = document.getElementById('startBtn');
+    startBtn.addEventListener('click', function () {
+      startEl.classList.add('gone');
+      tryPlay();
+    });
+
+    soundBtn.addEventListener('click', function () {
+      if (!audioEl) return;
+      if (audioEl.paused) {
+        tryPlay();
+        soundBtn.textContent = '静音';
+      } else {
+        audioEl.pause();
+        soundBtn.textContent = '播放';
+      }
+    });
+
+    cardBtn.addEventListener('click', openCard);
+
+    var actions = document.querySelectorAll('[data-action]');
+    for (var i = 0; i < actions.length; i++) {
+      actions[i].addEventListener('click', function (ev) {
+        var act = ev.currentTarget.getAttribute('data-action');
+        if (act === 'close') {
+          hideAllScreens();
+        } else if (act === 'again') {
+          resetAll();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') hideAllScreens();
+    });
+  }
+
+  function initApp() {
+    marks = loadMarks();
+    buildLyrics();
+    updateFooter();
+    setupAudio();
+    bind();
+  }
+
+  window.addEventListener('load', function () {
+    try {
+      initApp();
+    } catch (error) {
+      if (window.console && console.error) console.error(error);
+      var fallback = document.createElement('div');
+      fallback.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0a0a0b;color:#cfc5b4;font-size:18px;padding:24px;text-align:center;z-index:9999;';
+      fallback.textContent = '哎呀，出错了，请重启试试吧~';
+      while (document.body.firstChild) {
+        document.body.removeChild(document.body.firstChild);
+      }
+      document.body.appendChild(fallback);
+    }
+  });
+})();
+</script>
+</body>
+</html>
