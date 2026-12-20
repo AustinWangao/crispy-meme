@@ -1,0 +1,5 @@
+# 认知画像（.cognitive-profile）专用覆盖规则
+# 全局 /app/etc/.gitignore_global 含通用规则 "logs/"，会误忽略本目录的话题层记忆目录。
+# 此处显式重新包含，使 logs/ 下的记忆条目可被 git 跟踪。
+!logs/
+!logs/**

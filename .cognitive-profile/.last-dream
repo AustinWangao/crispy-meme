@@ -1,0 +1,26 @@
+# .last-dream — 最近一次记忆整理标记
+run_at: 2026-12-20T20:15:46+08:00
+role: cloud
+status: PARTIAL
+result: evidence_consolidation_completed_memory_restore_and_sync_failed
+reason: true_memory_repository_unavailable_and_sync_script_missing
+detail: 初始目录不存在；从真实历史提交恢复审计证据；CFG_REPO_URL 未设置；原记忆 gitlink a541137… 拉取失败；profile.md 与 sync.sh 均缺失；未重建画像。
+profile_sha256: N/A (profile.md 不存在，无法计算)
+topic_layer_changes: 1
+topic_added: logs/2026-12-20-cloud-recovery-audit.md
+topic_modified: 0
+topic_deleted: 0
+core_layer_changes: 0
+core_candidates: 0
+conflicts: 3 (核心内容冲突 0；恢复/同步待确认与历史审计不一致 3)
+sync_command: bash /workspace/.cognitive-profile/sync/sync.sh --role=cloud
+sync_exit_code: 127 (script missing; mapped semantically to 2 uninitialized)
+memory_gitlink_fetch_exit_code: 128 (upload-pack: not our ref)
+evidence_clone: success
+push: not_executed
+pull: memory_failed_evidence_clone_succeeded
+desktop_sync: unknown_not_synchronized
+outbox: sync/outbox-2026-12-20.md
+outbox_count_after_cleanup: 4 (<=10; deleted 0)
+readback: passed (current log/outbox/.last-dream reread; 6 restored historical files SHA-256 match source commits)
+next_gate: 提供真实记忆远端地址和读取凭据，恢复 profile.md 与 sync.sh；成功拉取、推送且双端 SHA-256 相同前，禁止宣称双端一致。
