@@ -1,0 +1,26 @@
+# .last-dream — 最近一次记忆整理标记
+run_at: 2026-12-22T12:55:07+08:00
+role: cloud
+status: FAILED
+result: restore_request_unfulfillable_no_source
+reason: memory_repo_url_absent_profile_and_sync_script_never_existed
+detail: 凭据有效(GitHub AustinWangao 已认证)，但 CFG_REPO_URL 未设置、无 .uploads、/run/shared 仅 git/credentials；可访问仓库仅 crispy-meme(代码库)与 Austin(私有空库 409)；全部 18 个 ref 与全部历史中 profile.md / sync.sh 均 0 命中，无可恢复来源，故未创建占位文件。
+profile_sha256: N/A (profile.md 不存在且全历史无源)
+topic_layer_changes: 1
+topic_added: logs/2026-12-22-restore-request-audit.md
+topic_modified: 0
+topic_deleted: 0
+core_layer_changes: 0
+core_candidates: 0
+conflicts: 3 (核心内容冲突 0；地址缺失/电脑端未知/Austin 空库身份不明 3)
+restore_profile_md: failed_no_source
+restore_sync_sh: failed_no_source
+sync_command: bash /workspace/.cognitive-profile/sync/sync.sh --role=cloud
+sync_exit_code: 127 (script missing; mapped semantically to 2 uninitialized)
+pull: not_executed_no_memory_remote (evidence clone ok)
+push: not_executed
+desktop_sync: unknown_not_synchronized
+outbox: sync/outbox-2026-12-22.md
+outbox_count_after_cleanup: 5 (<=10; deleted 0)
+readback: passed (outbox/log/.last-dream reread ok; 8/9 restored files SHA-256 match source, .last-dream intentionally updated)
+next_gate: 需真实记忆仓库地址(环境变量/上传 .gitmodules/直接 URL+分支)且该仓库含 profile.md 与 sync/sync.sh；在此之前禁止创建占位核心、禁止 push、禁止宣称双端一致。
